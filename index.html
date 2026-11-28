@@ -25,10 +25,11 @@
 </div>
 </header>
 <dialog id="category-panel" aria-labelledby="category-title">
-  <div class="category-heading"><h2 id="category-title">Shop by category</h2><button type="button" class="category-close" aria-label="Close categories">×</button></div>
+  <div class="category-heading"><h2 id="category-title">Categories</h2><button type="button" class="category-close" aria-label="Close categories">×</button></div>
   <div class="category-groups">
+    <div class="category-column">
     <details>
-      <summary>Video Games</summary>
+      <summary><svg class="category-icon" aria-hidden="true"><use href="./assets/icons/categories.svg#disc-3"></use></svg><span>Video Games</span></summary>
       <ul>
         <li>PlayStation games</li>
         <li>Nintendo games</li>
@@ -37,7 +38,7 @@
       </ul>
     </details>
     <details>
-      <summary>Consoles</summary>
+      <summary><svg class="category-icon" aria-hidden="true"><use href="./assets/icons/categories.svg#monitor"></use></svg><span>Consoles</span></summary>
       <ul>
         <li>PlayStation</li>
         <li>Nintendo</li>
@@ -46,15 +47,17 @@
       </ul>
     </details>
     <details>
-      <summary>Controllers</summary>
+      <summary><svg class="category-icon" aria-hidden="true"><use href="./assets/icons/categories.svg#gamepad-2"></use></svg><span>Controllers</span></summary>
       <ul>
         <li>Gamepads</li>
         <li>Arcade sticks</li>
         <li>Racing wheels</li>
       </ul>
     </details>
+    </div>
+    <div class="category-column">
     <details>
-      <summary>PC Hardware</summary>
+      <summary><svg class="category-icon" aria-hidden="true"><use href="./assets/icons/categories.svg#cpu"></use></svg><span>PC Hardware</span></summary>
       <ul>
         <li>Graphics cards</li>
         <li>Processors</li>
@@ -63,7 +66,7 @@
       </ul>
     </details>
     <details>
-      <summary>Gaming Peripherals</summary>
+      <summary><svg class="category-icon" aria-hidden="true"><use href="./assets/icons/categories.svg#keyboard"></use></svg><span>Gaming Peripherals</span></summary>
       <ul>
         <li>Keyboards</li>
         <li>Mice</li>
@@ -72,13 +75,14 @@
       </ul>
     </details>
     <details>
-      <summary>Blind Boxes & Collectibles</summary>
+      <summary><svg class="category-icon" aria-hidden="true"><use href="./assets/icons/categories.svg#package"></use></svg><span>Blind Boxes & Collectibles</span></summary>
       <ul>
         <li>Blind boxes</li>
         <li>Figures</li>
         <li>Plush toys</li>
       </ul>
     </details>
+    </div>
   </div>
 </dialog>
 </body>
