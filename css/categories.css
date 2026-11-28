@@ -64,12 +64,14 @@
 #category-panel.is-folded::backdrop { background-color: transparent }
 @media (prefers-reduced-motion: no-preference) {
   #category-panel {
-    transition: transform var(--motion-duration) ease-in-out,
-                opacity var(--motion-duration) ease-in-out;
+    transition: transform var(--motion-duration) ease-in,
+                opacity var(--motion-duration) ease-in;
   }
   #category-panel::backdrop {
-    transition: background-color var(--motion-duration) ease-in-out;
+    transition: background-color var(--motion-duration) ease-in;
   }
+  #category-panel.is-folded,
+  #category-panel.is-folded::backdrop { transition-timing-function: ease-out }
 }
 @media (min-width: 740px) {
   #category-panel {
