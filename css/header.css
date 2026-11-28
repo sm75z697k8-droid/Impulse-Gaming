@@ -54,3 +54,18 @@ button:disabled { opacity: 1 }
   button { padding: 0 14px }
   .button-label { display: inline; font-size: 15px; font-weight: 600 }
 }
+
+/* Header 1.4 — interaction feedback; disabled controls stay inert. */
+.bar > button:enabled { cursor: pointer }
+.bar > button:enabled:active { background: #38383e }
+.bar > button:focus-visible { outline: 2px solid #ff6674; outline-offset: 3px }
+.bar > label:focus-within { background: #303036; border-color: #ff6674; color: #fafafa }
+@media (hover: hover) and (pointer: fine) {
+  .bar > button:enabled:hover:not(:active) { background: #2d2d32 }
+  .bar > label:hover:not(:focus-within) { border-color: #62626c }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar > button:enabled { transition: transform 180ms cubic-bezier(.2,.7,.3,1), background-color 180ms ease-out }
+  .bar > button:enabled:active { transform: scale(.96); transition-duration: 90ms }
+  .bar > label { transition: background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out }
+}
