@@ -106,3 +106,21 @@ header[aria-label="Store header"] { position: sticky; top: 0; z-index: 10 }
   color: #bdbdc5;
 }
 .header-scroll-preview h1 { font-size: 20px; color: #fafafa; margin: 0 0 12px }
+
+/* Header 1.8 — compact mobile shopping bar without changing document height. */
+header[aria-label="Store header"] {
+  --mobile-logo-width: clamp(156px,43vw,184px);
+  --compact-offset: calc(max(46px, var(--mobile-logo-width) * .304) + 12px);
+}
+@media (max-width: 359px) {
+  header[aria-label="Store header"] { --mobile-logo-width: clamp(112px,43vw,156px) }
+}
+header[aria-label="Store header"].is-compact { top: calc(-1 * var(--compact-offset)) }
+header.is-compact .bar {
+  grid-template-areas: "menu search cart";
+  grid-template-columns: 46px minmax(0,1fr) 46px;
+  gap: 8px;
+  padding-top: calc(12px + var(--compact-offset));
+}
+header.is-compact .logo { display: none }
+header.is-compact .bar > label { gap: 8px; padding-inline: 12px }
