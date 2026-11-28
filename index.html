@@ -6,11 +6,13 @@
 <meta name="theme-color" content="#0c0c0e">
 <title>Impulse Gaming | Store header preview</title>
 <link rel="stylesheet" href="./css/header.css">
+<link rel="stylesheet" href="./css/categories.css">
+<script defer src="./js/categories.js"></script>
 </head>
 <body>
 <header aria-label="Store header">
 <div class="bar">
-<button class="menu" disabled aria-label="Categories">
+<button class="menu" disabled aria-haspopup="dialog" aria-expanded="false" aria-controls="category-panel" aria-label="Categories">
     <span class="icon icon-menu" aria-hidden="true"></span>
     <span class="button-label">Categories</span></button>
 <img class="logo" src="./assets/images/impulse-gaming.png" alt="Impulse Gaming" width="500" height="152">
@@ -22,6 +24,64 @@
     <span class="button-label">Cart</span></button>
 </div>
 </header>
+<dialog id="category-panel" aria-labelledby="category-title">
+  <div class="category-heading"><h2 id="category-title">Shop by category</h2><button type="button" class="category-close" aria-label="Close categories">×</button></div>
+  <div class="category-groups">
+    <details>
+      <summary>Video Games</summary>
+      <ul>
+        <li>PlayStation games</li>
+        <li>Nintendo games</li>
+        <li>Xbox games</li>
+        <li>PC games</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Consoles</summary>
+      <ul>
+        <li>PlayStation</li>
+        <li>Nintendo</li>
+        <li>Xbox</li>
+        <li>Handheld consoles</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Controllers</summary>
+      <ul>
+        <li>Gamepads</li>
+        <li>Arcade sticks</li>
+        <li>Racing wheels</li>
+      </ul>
+    </details>
+    <details>
+      <summary>PC Hardware</summary>
+      <ul>
+        <li>Graphics cards</li>
+        <li>Processors</li>
+        <li>Memory</li>
+        <li>Storage</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Gaming Peripherals</summary>
+      <ul>
+        <li>Keyboards</li>
+        <li>Mice</li>
+        <li>Headsets</li>
+        <li>Monitors</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Blind Boxes & Collectibles</summary>
+      <ul>
+        <li>Blind boxes</li>
+        <li>Figures</li>
+        <li>Plush toys</li>
+      </ul>
+    </details>
+  </div>
+</dialog>
 </body>
 </html>
+
 
