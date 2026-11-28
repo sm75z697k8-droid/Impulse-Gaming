@@ -52,12 +52,30 @@
 .category-column ul { margin: -2px 0 16px 41px; padding: 0 0 0 14px; list-style: none; border-left: 2px solid #ae3442; color: #d4d0d4; font-size: 15px; line-height: 1.9 }
 #category-panel :focus-visible, .menu:focus-visible { outline: 2px solid #ff6674; outline-offset: 2px; border-radius: 14px }
 .menu:enabled { cursor: pointer }
-@media (max-width: 739px) and (prefers-reduced-motion: no-preference) {
-  #category-panel[open] { animation: drawer-enter 180ms ease-out }
-  @keyframes drawer-enter { from { transform: translateX(-100%) } to { transform: translateX(0) } }
+#category-panel {
+  --closed-transform: translateX(-100%);
+  --closed-opacity: 1;
+  --motion-duration: 260ms;
+}
+#category-panel.is-folded {
+  transform: var(--closed-transform);
+  opacity: var(--closed-opacity);
+}
+#category-panel.is-folded::backdrop { background-color: transparent }
+@media (prefers-reduced-motion: no-preference) {
+  #category-panel {
+    transition: transform var(--motion-duration) ease-in-out,
+                opacity var(--motion-duration) ease-in-out;
+  }
+  #category-panel::backdrop {
+    transition: background-color var(--motion-duration) ease-in-out;
+  }
 }
 @media (min-width: 740px) {
   #category-panel {
+    --closed-transform: translateY(-8px);
+    --closed-opacity: 0;
+    --motion-duration: 200ms;
     top: var(--panel-top, 100px); left: var(--panel-left, 20px); bottom: auto;
     width: min(720px, 90vw);
     height: auto;

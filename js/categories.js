@@ -11,7 +11,11 @@ function positionPanel() {
 trigger.disabled = false;
 trigger.addEventListener('click', () => {
   positionPanel();
+  panel.classList.add('is-folded');
   panel.showModal();
+  // Establish the starting position before transitioning into view.
+  panel.getBoundingClientRect();
+  panel.classList.remove('is-folded');
   trigger.setAttribute('aria-expanded', 'true');
   document.documentElement.classList.add('categories-open');
   closeButton.focus();
@@ -34,7 +38,29 @@ panel.addEventListener('click', event => {
 });
 
 function closePanel() {
+  if (!panel.open || panel.classList.contains('is-folded')) return;
+  panel.classList.add('is-folded');
+  const duration = parseFloat(getComputedStyle(panel).transitionDuration) * 1000;
+  if (duration > 0) {
+    // Also complete dismissal if resizing or backgrounding interrupts the transition.
+    const fallback = setTimeout(finish, duration + 40);
+    panel.addEventListener('transitionend', onEnd);
+    function onEnd(event) {
+      if (event.target === panel && event.propertyName === 'transform') finish();
+    }
+    function finish() {
+      clearTimeout(fallback);
+      panel.removeEventListener('transitionend', onEnd);
+      finishClose();
+    }
+  } else {
+    finishClose();
+  }
+}
+
+function finishClose() {
   panel.close();
+  panel.classList.remove('is-folded');
   document.documentElement.classList.remove('categories-open');
   trigger.setAttribute('aria-expanded', 'false');
   trigger.focus();
