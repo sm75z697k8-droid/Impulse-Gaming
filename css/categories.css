@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("../assets/fonts/chakra-petch-semibold-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 #category-panel {
   position: fixed;
   top: 0; left: 0; bottom: 0; right: auto;
@@ -18,12 +26,12 @@
 #category-panel::backdrop { background: rgba(0, 0, 0, .66) }
 .categories-open { overflow: hidden }
 .category-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px }
-.category-heading h2 { margin: 0; font-size: 22px; letter-spacing: -.035em }
+.category-heading h2 { margin: 0; font: 600 24px/1.2 "Chakra Petch", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .025em }
 .category-close { font: 26px/1 system-ui, sans-serif; padding: 0; cursor: pointer }
 .category-groups { display: grid; gap: 8px; align-items: start }
 .category-groups details { background: #232326; border: 1px solid #39383d; border-radius: 14px }
 .category-groups details[open] { border-color: #736069 }
-.category-groups summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 16px; font-weight: 600; cursor: pointer; list-style: none }
+.category-groups summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 16px; font: 600 17px/1.35 "Chakra Petch", system-ui, sans-serif; cursor: pointer; list-style: none }
 .category-groups summary::-webkit-details-marker { display: none }
 .category-groups summary::after { content: ""; width: 7px; height: 7px; margin-right: 3px; flex: none; border: solid #c9c4c9; border-width: 0 2px 2px 0; transform: rotate(45deg) }
 .category-groups details[open] summary::after { transform: rotate(225deg); border-color: #ff6877 }
@@ -45,3 +53,4 @@
   }
   .category-groups { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
+
