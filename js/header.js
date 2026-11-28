@@ -9,10 +9,11 @@
 
   function update() {
     scheduled = false;
+    const y = Math.max(0, window.scrollY);
+    header.classList.toggle('is-scrolled', y > 12);
     const compact = header.classList.contains('is-compact');
     const eligible = mobile.matches && !landscape.matches;
     if (eligible && (panel.open || document.activeElement === search)) return;
-    const y = Math.max(0, window.scrollY);
     const next = eligible && (compact ? y > 80 : y >= 160);
     if (compact === next) return;
     header.classList.toggle('is-compact', next);
