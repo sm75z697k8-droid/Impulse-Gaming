@@ -124,3 +124,32 @@ header.is-compact .bar {
 }
 header.is-compact .logo { display: none }
 header.is-compact .bar > label { gap: 8px; padding-inline: 12px }
+
+/* Header 1.10 — restrained surface depth while browsing. */
+header[aria-label="Store header"].is-scrolled {
+  box-shadow: 0 4px 16px rgba(0,0,0,.20);
+  border-bottom-color: #35353b;
+}
+@supports ((-webkit-backdrop-filter: blur(14px)) or (backdrop-filter: blur(14px))) {
+  header[aria-label="Store header"].is-scrolled {
+    background: rgba(12,12,14,.86);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+    backdrop-filter: blur(14px) saturate(115%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  header[aria-label="Store header"].is-scrolled {
+    background: #0c0c0e;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  header[aria-label="Store header"] {
+    transition: background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+  }
+}
+/* Muted color bands reveal the glass effect in the opt-in scroll test only. */
+.header-scroll-preview:target {
+  background: repeating-linear-gradient(155deg, #17171b 0 160px, #352127 160px 320px, #1e292d 320px 480px);
+}
