@@ -17,9 +17,7 @@ button:disabled { opacity: 1 }
   -webkit-mask: var(--glyph) center / contain no-repeat;
   mask: var(--glyph) center / contain no-repeat;
 }
-.icon-menu { --glyph: url("../assets/icons/menu.svg") }
 .icon-search { --glyph: url("../assets/icons/search.svg") }
-.icon-shopping-cart { --glyph: url("../assets/icons/shopping-cart.svg") }
 .bar > label {
   grid-area: search;
   display: flex;
@@ -153,3 +151,6 @@ header[aria-label="Store header"].is-scrolled {
 .header-scroll-preview:target {
   background: repeating-linear-gradient(155deg, #17171b 0 160px, #352127 160px 320px, #1e292d 320px 480px);
 }
+
+/* Imported Tabler icons for header buttons; keep their touch targets unchanged. */
+.bar > button .header-button-icon { display: block; width: 24px; height: 24px; flex: 0 0 24px; object-fit: contain; pointer-events: none }
