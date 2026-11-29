@@ -1,4 +1,4 @@
-import { products } from './catalogue.js?v=3.2';
+import { products } from './catalogue.js?v=3.2.1';
 
 (() => {
   const grid = document.querySelector('#product-preview-grid');
@@ -30,10 +30,15 @@ import { products } from './catalogue.js?v=3.2';
     const source = document.createElement('a');
     source.href = product.credit.source;
     source.textContent = product.name + ' — ' + product.credit.author;
-    const license = document.createElement('a');
-    license.href = product.credit.licenseUrl;
-    license.textContent = product.credit.license;
-    credit.append(source, ' · ', license);
+    credit.append(source);
+    if (product.credit.licenseUrl && product.credit.license) {
+      const license = document.createElement('a');
+      license.href = product.credit.licenseUrl;
+      license.textContent = product.credit.license;
+      credit.append(' · ', license);
+    } else if (product.credit.notice) {
+      credit.append(' · ', product.credit.notice);
+    }
     creditFragment.append(credit);
   }
   grid.replaceChildren(fragment);
