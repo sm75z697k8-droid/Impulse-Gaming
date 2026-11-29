@@ -6,7 +6,7 @@ const format=new Intl.NumberFormat('en-MY',{style:'currency',currency:'MYR'});
 let token='',head='',tree='',records=[],selected=null,dirty=false,busy=false;
 let cover=null,gallery=[];
 const form=$('editor');
-const report=(message,error=false)=>{$('status').textContent=message;$('status').dataset.error=String(error)};
+const report=(message,error=false)=>{for(const id of ['status','editor-status']){$(id).textContent=message;$(id).dataset.error=String(error)}};
 const money=sen=>Number.isSafeInteger(sen)?(sen/100).toFixed(2):'';
 function parseSen(value) {
   const text=value.trim();
@@ -130,7 +130,19 @@ form.addEventListener('submit',async event=>{
       const path='assets/images/products/'+id+'/'+kind+'-'+crypto.randomUUID()+'.jpg';
       entries.push(await blobEntry(path,photo.base64,'base64'));return './'+path;
     }
-    if(cover){report('Uploading cover…');p.image=await upload(cover,'cover');if(!p.credit)p.credit={author:'Store upload'};p.coverCredit='Store upload';}
+    if(cover){
+      report('Uploading cover…');
+      p.image=await upload(cover,'cover');
+      if(!p.credit)p.credit={author:'Store upload'};
+      p.coverCredit='Store upload';
+      if(Array.isArray(p.variants)){
+        p.variants=p.variants.map(v=>{
+          if(v.id!==p.defaultVariantId)return v;
+          const rest=(v.gallery||[]).filter(entry=>entry.image!==v.image);
+          return {...v,image:p.image,gallery:[{image:p.image,alt:p.alt},...rest]};
+        });
+      }
+    }
     if(gallery.length){p.gallery=[...(p.gallery||[])];for(let i=0;i<gallery.length;i++){report('Uploading gallery '+(i+1)+' of '+gallery.length+'…');p.gallery.push({image:await upload(gallery[i],'gallery'),alt:p.name+' – gallery image '+(p.gallery.length+1)});}}
     const next=old?records.map(item=>item.id===id?p:item):[p,...records];
     entries.push(await blobEntry(FILE,JSON.stringify(next,null,2)+'\n','utf-8'));

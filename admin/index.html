@@ -9,7 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' https: data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Impulse Gaming | Catalogue Studio</title>
 <link rel="stylesheet" href="./admin.css?v=1">
-<script type="module" src="./admin.js?v=1"></script>
+<script type="module" src="./admin.js?v=1.0.1"></script>
 </head>
 <body>
 <header class="top"><img src="../assets/images/impulse-gaming.png" alt="Impulse Gaming"><div class="top-links"><a href="../">Store preview</a><button id="logout" type="button" hidden>Lock</button></div></header>
@@ -52,6 +52,7 @@
 <label class="check"><input type="checkbox" name="placement" value="deals"> Deals &amp; Offers (future)</label>
 <p class="small">Published products are assigned to their category automatically in the future category page. Only the current product preview is connected today. Hidden items are not private.</p>
 </fieldset>
+<p id="editor-status" class="small" aria-live="polite"></p>
 <div class="actions"><button id="reset" type="button">Discard edits</button><button id="save" type="submit" class="primary">Publish changes</button></div>
 </form></section>
 </div>
