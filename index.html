@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="./css/categories.css?v=2.7">
 <script defer src="./js/categories.js?v=2.7"></script>
 <script defer src="./js/header.js"></script>
-<link rel="stylesheet" href="./css/products.css?v=3.1">
-<script defer src="./js/products.js?v=3.1"></script>
+<link rel="stylesheet" href="./css/products.css?v=3.2">
+<script type="module" src="./js/products.js?v=3.2"></script>
 </head>
 <body>
 <header aria-label="Store header">
@@ -36,12 +36,13 @@
 </section>
   <section class="product-card-preview" aria-labelledby="product-preview-heading">
     <h1 id="product-preview-heading">Product card preview</h1>
-    <p class="product-preview-note">Demo products, illustrative images and sample prices. Not available for purchase.</p>
+    <p class="product-preview-note">Sample catalogue with real product photographs. Prices are for demonstration only; inventory and availability are not verified.</p>
     <div class="product-grid" id="product-preview-grid"></div>
     <noscript><p>Enable JavaScript to view the sample product cards.</p></noscript>
+    <details class="product-credit-details"><summary>Photo credits</summary><ul id="product-photo-credits"></ul></details>
     <template id="product-card-template">
       <article class="product-card">
-        <div class="product-media"><img width="320" height="320" alt="" decoding="async"></div>
+        <div class="product-media"><img width="320" height="320" alt="" decoding="async"><span class="product-image-fallback" hidden>Photo unavailable</span></div>
         <div class="product-info">
           <p class="product-category"></p>
           <h2 class="product-name"></h2>

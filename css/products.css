@@ -40,3 +40,14 @@
   .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px }
 }
 #scroll-preview:target ~ .product-card-preview { display: none }
+
+/* Step 3.2 — photograph loading and attribution. */
+.product-media { position: relative }
+.product-media img { background: #fff }
+.product-media [hidden] { display: none !important }
+.product-image-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; font-size: 13px; color: #51515a }
+.product-credit-details { margin-top: 18px; color: var(--product-muted); font-size: 12px; line-height: 1.6 }
+.product-credit-details summary { cursor: pointer; width: fit-content; padding: 8px 0 }
+.product-credit-details ul { margin: 4px 0 0; padding-inline-start: 20px }
+.product-credit-details a { color: inherit; text-decoration: underline; text-underline-offset: 2px }
+.product-credit-details summary:focus-visible, .product-credit-details a:focus-visible { outline: 2px solid #bdbdc5; outline-offset: 3px }
