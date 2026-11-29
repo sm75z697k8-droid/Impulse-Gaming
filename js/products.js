@@ -1,6 +1,4 @@
-import { products } from './catalogue.js?v=3.2.5';
-
-(() => {
+(async () => {
   const grid = document.querySelector('#product-preview-grid');
   const template = document.querySelector('#product-card-template');
   const credits = document.querySelector('#product-photo-credits');
@@ -79,7 +77,19 @@ import { products } from './catalogue.js?v=3.2.5';
     group.hidden = false;
   }
 
-  for (const product of products) {
+  let products;
+  try {
+    const response = await fetch('./data/products.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Catalogue unavailable');
+    products = await response.json();
+    if (!Array.isArray(products)) throw new Error('Invalid catalogue');
+  } catch {
+    grid.textContent = 'Products are temporarily unavailable. Please refresh.';
+    return;
+  }
+  const visible = products.filter(p => p.published !== false && p.placements?.includes('new-arrivals'));
+  if (!visible.length) { grid.textContent = 'No products to display yet.'; return; }
+  for (const product of visible) {
     const card = template.content.cloneNode(true);
     const article = card.querySelector('.product-card');
     article.dataset.productId = product.id;
@@ -98,6 +108,7 @@ import { products } from './catalogue.js?v=3.2.5';
     renderVariants(card, product);
     fragment.append(card);
 
+    if (!product.credit?.source) continue;
     const credit = document.createElement('li');
     const source = document.createElement('a');
     source.href = product.credit.source;

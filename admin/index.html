@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' https: data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Impulse Gaming | Catalogue Studio</title>
+<link rel="stylesheet" href="./admin.css?v=1">
+<script type="module" src="./admin.js?v=1"></script>
+</head>
+<body>
+<header class="top"><img src="../assets/images/impulse-gaming.png" alt="Impulse Gaming"><div class="top-links"><a href="../">Store preview</a><button id="logout" type="button" hidden>Lock</button></div></header>
+<main>
+<div class="intro"><p class="eyebrow">STORE MANAGEMENT</p><h1>Catalogue Studio</h1><p>Manage your products, images, prices and visibility.</p></div>
+<section class="panel" id="connect">
+<h2>Connect to GitHub</h2>
+<p>Publishing is protected by GitHub repository permissions. Use a fine-grained token restricted to Impulse-Gaming with Contents read and write access. The token stays in this tab’s memory; it is never saved or committed.</p>
+<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a restricted token on GitHub</a></p>
+<form id="login"><label for="token">Repository access token</label><input type="password" id="token" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"><button type="submit" class="primary">Connect catalogue</button></form>
+<p class="small">The source repository is public. Hidden products and uploaded images may still be visible in GitHub history. Do not upload private data.</p>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="workspace" hidden class="workspace">
+<section class="panel library"><div class="heading"><h2>Products</h2><button id="add" type="button" class="primary">+ Add</button></div><label for="filter" class="small">Find products</label><input id="filter" type="search" placeholder="Search name or brand"><div id="list" class="list"></div></section>
+<section class="panel editor"><h2 id="editor-title">Edit product</h2><p class="small">Changes stay in this tab until you publish. Publishing updates the shared store catalogue.</p>
+<form id="editor">
+<fieldset><legend>Product information</legend>
+<label for="name">Product name</label><input id="name" maxlength="180" required>
+<div class="pair"><div><label for="brand">Brand</label><input id="brand" maxlength="60" required></div><div><label for="category">Category</label><select id="category" required><option value="video-games">Video Games</option><option value="consoles">Consoles</option><option value="controllers">Controllers</option><option value="pc-hardware">PC Hardware</option><option value="gaming-peripherals">Gaming Peripherals</option><option value="collectibles">Blind Boxes &amp; Collectibles</option></select></div></div>
+<label for="description">Description (future detail page)</label><textarea id="description" rows="4" maxlength="10000"></textarea>
+</fieldset>
+<fieldset><legend>Pricing &amp; availability</legend>
+<div class="pair"><div><label for="price">Selling price (RM)</label><input id="price" inputmode="decimal" required placeholder="1099.00"></div><div><label for="original">Original price (optional)</label><input id="original" inputmode="decimal" placeholder="1199.00"></div></div>
+<label for="availability">Availability</label><select id="availability"><option value="unknown">Unverified</option><option value="in-stock">In stock</option><option value="out-of-stock">Out of stock</option><option value="pre-order">Pre-order</option></select>
+<label class="check"><input id="demo" type="checkbox"> Mark price and availability as demo</label>
+</fieldset>
+<fieldset><legend>Product photography</legend>
+<div class="cover-preview"><img id="cover-preview" alt="Current cover" hidden><span id="cover-empty">No cover image</span></div>
+<label for="cover">Replace cover image</label><input id="cover" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
+<label for="alt">Cover image description</label><input id="alt" maxlength="180" placeholder="Product shown from the front">
+<label for="gallery">Add gallery photos (up to 8 per save)</label><input id="gallery" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple>
+<div id="gallery-preview" class="gallery"></div>
+<p class="small">Existing variant galleries are preserved. Uploaded photos are resized to a maximum 1600px edge and saved as JPEG. If a HEIC photo fails to decode, choose a JPEG or PNG.</p>
+</fieldset>
+<fieldset><legend>Store visibility</legend>
+<label class="check"><input id="published" type="checkbox"> Visible to customers</label>
+<label class="check"><input type="checkbox" name="placement" value="new-arrivals"> New Arrivals / current preview</label>
+<label class="check"><input type="checkbox" name="placement" value="collectibles"> Blind Boxes &amp; Collectibles (future)</label>
+<label class="check"><input type="checkbox" name="placement" value="deals"> Deals &amp; Offers (future)</label>
+<p class="small">Published products are assigned to their category automatically in the future category page. Only the current product preview is connected today. Hidden items are not private.</p>
+</fieldset>
+<div class="actions"><button id="reset" type="button">Discard edits</button><button id="save" type="submit" class="primary">Publish changes</button></div>
+</form></section>
+</div>
+</main>
+</body>
+</html>
