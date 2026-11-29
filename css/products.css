@@ -72,3 +72,17 @@
 .product-availability-label { min-width: 0; overflow-wrap: anywhere }
 .product-availability[data-state="in-stock"] { color: #49b985 }
 .product-availability[data-state="pre-order"] { color: #e6b85c }
+
+/* Step 3.2.6 — feedback without pretending the preview is a product link. */
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover { border-color: #45454d }
+}
+.product-card.is-pressed { border-color: #45454d }
+@media (prefers-reduced-motion: no-preference) {
+  .product-card { transition: border-color 180ms ease-out }
+  .product-media img { transition: transform 240ms cubic-bezier(.22,.61,.36,1) }
+  @media (hover: hover) and (pointer: fine) {
+    .product-card:hover .product-media img { transform: scale(1.025) }
+  }
+  .product-card.is-pressed .product-media img { transform: scale(.98); transition-duration: 110ms; transition-timing-function: ease-in }
+}

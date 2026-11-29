@@ -8,6 +8,35 @@ import { products } from './catalogue.js?v=3.2.5';
   const formatPrice = new Intl.NumberFormat('en-MY', { style: 'currency', currency: 'MYR', currencyDisplay: 'symbol' });
   const fragment = document.createDocumentFragment();
   const creditFragment = document.createDocumentFragment();
+  function setupCardFeedback(grid) {
+    let press = null;
+    function clearPress() {
+      if (!press) return;
+      press.card.classList.remove('is-pressed');
+      press = null;
+    }
+    grid.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' || !event.isPrimary) return;
+      const card = event.target.closest('.product-card');
+      if (!card || !grid.contains(card)) return;
+      clearPress();
+      press = { card, id: event.pointerId, x: event.clientX, y: event.clientY };
+      card.classList.add('is-pressed');
+    }, { passive: true });
+    window.addEventListener('pointermove', event => {
+      if (press && press.id === event.pointerId &&
+          Math.hypot(event.clientX - press.x, event.clientY - press.y) > 8) clearPress();
+    }, { passive: true });
+    function finish(event) {
+      if (press && press.id === event.pointerId) clearPress();
+    }
+    window.addEventListener('pointerup', finish, { passive: true });
+    window.addEventListener('pointercancel', finish, { passive: true });
+    window.addEventListener('scroll', clearPress, { passive: true });
+    window.addEventListener('blur', clearPress);
+    window.addEventListener('pagehide', clearPress);
+  }
+
   function renderOffer(card, product, formatPrice) {
     const price = card.querySelector('.product-price');
     const previous = card.querySelector('.product-original-price');
@@ -85,5 +114,6 @@ import { products } from './catalogue.js?v=3.2.5';
     creditFragment.append(credit);
   }
   grid.replaceChildren(fragment);
+  setupCardFeedback(grid);
   credits.replaceChildren(creditFragment);
 })();
