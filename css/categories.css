@@ -147,3 +147,38 @@
   .subcategory-view { min-width: 0; border-left: 1px solid #303035; padding: 8px 0 8px 24px }
   .subcategory-heading { display: block; margin: 0 0 16px; font: 600 20px/1.3 system-ui, sans-serif; letter-spacing: -.02em; overflow-wrap: anywhere }
 }
+
+/* Navigation 2.6.2 — shopping shortcuts, disabled until destinations exist. */
+.shopping-shortcuts {
+  display: grid;
+  gap: 4px;
+  padding: 0 0 12px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid #303035;
+}
+.shopping-shortcut {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #a1a1aa;
+  font: 500 15px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: left;
+}
+.shopping-shortcut img { display: block; width: 22px; height: 22px }
+.shopping-shortcut small { color: #a1a1aa; font-size: 11px; font-weight: 400; white-space: nowrap }
+.shopping-shortcut:disabled { cursor: default }
+#category-panel.is-subcategory .shopping-shortcuts { display: none }
+@media (min-width: 740px) {
+  .shopping-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+  .shopping-shortcut { grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; row-gap: 3px; padding: 10px; background: #202023 }
+  .shopping-shortcut img { grid-row: span 2 }
+  .shopping-shortcut small { grid-column: 2 }
+}
