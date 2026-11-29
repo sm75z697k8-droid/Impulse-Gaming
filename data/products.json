@@ -1,5 +1,53 @@
 [
   {
+    "id": "product-9dc870ee-2359-4650-b173-e9f570484fe2",
+    "name": "NHL 27",
+    "brand": "Playstation",
+    "categoryId": "video-games",
+    "category": "Video Games",
+    "description": "EA SPORTS™ NHL® 27 brings every NHL team's identity to life on the ice, in the arena, and through the broadcast.\nExperience Authentic Atmospheres across all 32 NHL arenas with real-world goal songs, a new broadcast package, and updated crowds.\nA refreshed broadcast package featuring John Buccigross and Darren Pang delivers new commentary, modern graphics, updated visuals, and richer storytelling for a more authentic NHL presentation.\nConnected Franchise lets you create and run your own online league with up to 32 human-controlled teams, complete with customizable rules, flexible scheduling, roster management, and powerful commissioner tools.\nOn the ice, 32 unique Team Playbooks powered by NHL EDGE data bring authentic team identities to life. From breakouts to special teams and late-game strategy, every matchup feels more distinct, making every shift matter.",
+    "priceSen": 14950,
+    "availability": "in-stock",
+    "demoOffer": true,
+    "published": true,
+    "placements": [
+      "new-arrivals"
+    ],
+    "alt": "NHL 27",
+    "originalPriceSen": 29900,
+    "image": "./assets/images/products/product-9dc870ee-2359-4650-b173-e9f570484fe2/cover-b456ba11-ef1f-4c41-9219-34d722aee6ff.jpg",
+    "credit": {
+      "author": "Store upload"
+    },
+    "coverCredit": "Store upload",
+    "gallery": [
+      {
+        "image": "./assets/images/products/product-9dc870ee-2359-4650-b173-e9f570484fe2/gallery-23aa068a-cba7-47da-b884-6ac996e8bc71.jpg",
+        "alt": "NHL 27 – gallery image 1"
+      },
+      {
+        "image": "./assets/images/products/product-9dc870ee-2359-4650-b173-e9f570484fe2/gallery-3565e50f-9e4a-4988-80c4-d32d9acab986.jpg",
+        "alt": "NHL 27 – gallery image 2"
+      },
+      {
+        "image": "./assets/images/products/product-9dc870ee-2359-4650-b173-e9f570484fe2/gallery-30e5a12d-f071-4b75-9b29-9abe9129cbb4.jpg",
+        "alt": "NHL 27 – gallery image 3"
+      },
+      {
+        "image": "./assets/images/products/product-9dc870ee-2359-4650-b173-e9f570484fe2/gallery-8afa9c0a-707b-430a-9a3b-9a97d4c5b2a6.jpg",
+        "alt": "NHL 27 – gallery image 4"
+      },
+      {
+        "image": "./assets/images/products/product-9dc870ee-2359-4650-b173-e9f570484fe2/gallery-e99ae90e-c02d-49b5-ad07-4f5dc3cc118d.jpg",
+        "alt": "NHL 27 – gallery image 5"
+      },
+      {
+        "image": "./assets/images/products/product-9dc870ee-2359-4650-b173-e9f570484fe2/gallery-60d17c49-7876-4110-b207-a9d61f6f324e.jpg",
+        "alt": "NHL 27 – gallery image 6"
+      }
+    ]
+  },
+  {
     "id": "demo-dualsense-midnight-black",
     "category": "Controllers · PS5",
     "brand": "PlayStation",
