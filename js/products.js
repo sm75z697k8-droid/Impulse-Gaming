@@ -1,4 +1,4 @@
-import { products } from './catalogue.js?v=3.2.3';
+import { products } from './catalogue.js?v=3.2.4';
 
 (() => {
   const grid = document.querySelector('#product-preview-grid');
@@ -8,6 +8,30 @@ import { products } from './catalogue.js?v=3.2.3';
   const formatPrice = new Intl.NumberFormat('en-MY', { style: 'currency', currency: 'MYR', currencyDisplay: 'symbol' });
   const fragment = document.createDocumentFragment();
   const creditFragment = document.createDocumentFragment();
+  function renderVariants(card, product) {
+    const group = card.querySelector('.product-variants');
+    const variants = Array.isArray(product.variants) ? product.variants : [];
+    if (variants.length < 2) return;
+    const swatches = group.querySelector('.product-swatches');
+    const count = group.querySelector('.product-variant-count');
+    for (const variant of variants.slice(0, 3)) {
+      const dot = document.createElement('span');
+      dot.className = 'product-swatch';
+      const colours = (Array.isArray(variant.swatch) ? variant.swatch : [])
+        .filter(colour => typeof colour === 'string' && /^#[0-9a-f]{6}$/i.test(colour))
+        .slice(0, 2);
+      if (colours.length === 2) {
+        dot.style.background = 'linear-gradient(90deg, ' + colours[0] + ' 50%, ' + colours[1] + ' 50%)';
+      } else if (colours.length === 1) {
+        dot.style.backgroundColor = colours[0];
+      }
+      swatches.append(dot);
+    }
+    count.textContent = variants.length + ' colours';
+    group.setAttribute('aria-label', count.textContent + ': ' + variants.map(v => v.name).join(', '));
+    group.hidden = false;
+  }
+
   for (const product of products) {
     const card = template.content.cloneNode(true);
     const article = card.querySelector('.product-card');
@@ -24,6 +48,7 @@ import { products } from './catalogue.js?v=3.2.3';
     card.querySelector('.product-brand').textContent = product.brand || product.category;
     card.querySelector('.product-name').textContent = product.name;
     card.querySelector('.product-price').textContent = formatPrice.format(product.priceSen / 100);
+    renderVariants(card, product);
     fragment.append(card);
 
     const credit = document.createElement('li');

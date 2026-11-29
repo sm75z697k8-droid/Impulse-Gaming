@@ -51,6 +51,9 @@ export const products = [
             "image": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/ncom/en_US/products/hardware/nintendo-switch-oled-model-white-set/115461-switch-oled-white-console_joy-con-detached-1200x675",
             "alt": "White console in tabletop mode with detached Joy-Con"
           }
+        ],
+        "swatch": [
+          "#f4f4f4"
         ]
       },
       {
@@ -62,6 +65,10 @@ export const products = [
             "image": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/ncom/en_US/products/hardware/nintendo-switch-oled-model-neon-blue-neon-red/115464-switch-oled-red-blue-box-art-1200x675",
             "alt": "Nintendo Switch OLED Neon Blue and Neon Red retail box"
           }
+        ],
+        "swatch": [
+          "#00b8e8",
+          "#eb3434"
         ]
       },
       {
@@ -73,6 +80,9 @@ export const products = [
             "image": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/ncom/My%20Nintendo%20Store/EN-US/Hardware/nintendo-switch-oled-model-mario-red-edition-112872/112872-nintendo-switch-oled-model-mario-red-edition-package-1200x675",
             "alt": "Nintendo Switch OLED Mario Red Edition retail box"
           }
+        ],
+        "swatch": [
+          "#d42630"
         ]
       }
     ],

@@ -53,3 +53,10 @@
 .product-credit-details ul { margin: 4px 0 0; padding-inline-start: 20px }
 .product-credit-details a { color: inherit; text-decoration: underline; text-underline-offset: 2px }
 .product-credit-details summary:focus-visible, .product-credit-details a:focus-visible { outline: 2px solid #bdbdc5; outline-offset: 3px }
+
+/* Step 3.2.4 — informational colour options; selection belongs to product details. */
+.product-variants { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 18px; }
+.product-variants[hidden] { display: none }
+.product-swatches { display: inline-flex; align-items: center; gap: 4px; flex: none }
+.product-swatch { display: block; width: 13px; height: 13px; border: 1px solid #777780; border-radius: 50%; background: #51515a }
+.product-variant-count { font-size: 11px; line-height: 1.4; color: var(--product-muted) }
