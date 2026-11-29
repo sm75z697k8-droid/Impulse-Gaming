@@ -24,11 +24,11 @@ button:disabled { opacity: 1 }
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #b5b5bd;
-  background: #29292e;
-  border: 1px solid #3b3b42;
+  color: #a1a1aa;
+  background: #1e1e21;
+  border: 1px solid #303035;
   padding: 0 15px;
-  border-radius: 26px;
+  border-radius: 16px;
   min-width: 0;
 }
 .bar > label .icon-search { width: 20px; height: 20px }
@@ -36,7 +36,7 @@ button:disabled { opacity: 1 }
 .bar input[type="search"] {
   width: 100%;
   min-width: 0;
-  height: 48px;
+  height: 44px;
   padding: 0;
   border: 0;
   outline: 0;
@@ -46,7 +46,7 @@ button:disabled { opacity: 1 }
   color: #fafafa;
   caret-color: #ff6674;
 }
-.bar input[type="search"]::placeholder { color: #bdbdc5; opacity: 1 }
+.bar input[type="search"]::placeholder { color: #a1a1aa; opacity: 1 }
 .button-label { display: none }
 @media (min-width: 740px) {
   .bar { grid-template-areas: "menu logo search cart"; grid-template-columns: auto auto minmax(0,1fr) auto; gap: clamp(16px,2vw,28px); padding: 16px clamp(20px,3vw,40px) }
@@ -59,7 +59,7 @@ button:disabled { opacity: 1 }
 .bar > button:enabled { cursor: pointer }
 .bar > button:enabled:active { background: #38383e }
 .bar > button:focus-visible { outline: 2px solid #ff6674; outline-offset: 3px }
-.bar > label:focus-within { background: #303036; border-color: #ff6674; color: #fafafa }
+.bar > label:focus-within { background: #26262a; border-color: #ff6674; color: #fafafa }
 @media (hover: hover) and (pointer: fine) {
   .bar > button:enabled:hover:not(:active) { background: #2d2d32 }
   .bar > label:hover:not(:focus-within) { border-color: #62626c }
