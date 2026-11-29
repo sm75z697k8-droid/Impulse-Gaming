@@ -18,7 +18,7 @@ function selectDesktop(row) {
   if (!view) return;
   stopViewMotion();
   currentRow = row;
-  title.textContent = 'Categories';
+  title.textContent = 'Explore';
   groups.hidden = false;
   back.hidden = true;
   panel.classList.remove('is-subcategory');
@@ -83,7 +83,7 @@ function showRoot(restoreFocus = false) {
   const previous = currentRow;
   views.forEach(view => { view.hidden = true; });
   rows.forEach(row => row.setAttribute('aria-expanded', 'false'));
-  title.textContent = 'Categories';
+  title.textContent = 'Explore';
   groups.hidden = false;
   back.hidden = true;
   panel.classList.remove('is-subcategory');

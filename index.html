@@ -32,12 +32,13 @@
   <p>End of scroll test. The header should still be visible above.</p>
 </main>
 <dialog id="category-panel" aria-labelledby="category-title">
-  <div class="category-heading"><button type="button" class="category-back" aria-label="Back to categories" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><h2 id="category-title" tabindex="-1" autofocus>Categories</h2><button type="button" class="category-close" aria-label="Close categories">×</button></div>
+  <div class="category-heading"><button type="button" class="category-back" aria-label="Back to categories" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><h2 id="category-title" tabindex="-1" autofocus>Explore</h2><button type="button" class="category-close" aria-label="Close categories">×</button></div>
   <button type="button" class="drawer-account" disabled aria-label="Account (coming soon)">
     <img class="header-button-icon" src="./assets/icons/tabler/user.svg" width="24" height="24" alt="" aria-hidden="true"><span>Account</span><small>Coming soon</small>
   </button>
   <div class="category-browser">
-  <div class="category-groups">
+  <div class="category-groups" role="group" aria-labelledby="category-section-label">
+    <p class="category-section-label" id="category-section-label">Shop by category</p>
     <div class="category-column">
     <button type="button" class="category-row" data-category="video-games" aria-expanded="false" aria-controls="sub-video-games"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/disc.svg" alt="" width="22" height="22"></span><span>Video Games</span></button>
     <button type="button" class="category-row" data-category="consoles" aria-expanded="false" aria-controls="sub-consoles"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/device-desktop.svg" alt="" width="22" height="22"></span><span>Consoles</span></button>
