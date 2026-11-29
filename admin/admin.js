@@ -73,7 +73,7 @@ function showGallery(p){
   }
 }
 function edit(id){
-  selected=id;const p=records.find(x=>x.id===id);form.reset();cover=null;gallery=[];
+  selected=id;const p=records.find(x=>x.id===id);HTMLFormElement.prototype.reset.call(form);cover=null;gallery=[];
   $('editor-title').textContent=p?'Edit product':'Add product';
   $('name').value=p?.name||'';$('brand').value=p?.brand||'';$('category').value=p?.categoryId||'video-games';
   $('description').value=p?.description||'';$('price').value=money(p?.priceSen);$('original').value=money(p?.originalPriceSen);
@@ -108,15 +108,24 @@ $('gallery').addEventListener('change',async()=>{
 $('login').addEventListener('submit',async event=>{
   event.preventDefault();if(busy)return;
   token=$('token').value.trim();$('token').value='';
-  setBusy(true);try{await load();$('connect').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;edit(records[0]?.id||null);report('Catalogue loaded. Write permission is checked when publishing.')}catch(e){token='';report(e.message,true)}finally{setBusy(false)}
+  setBusy(true);
+  try{
+    await load();
+    edit(records[0]?.id||null);
+    $('connect').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;
+    report('Catalogue loaded. Write permission is checked when publishing.');
+  }catch(e){
+    token='';$('connect').hidden=false;$('workspace').hidden=true;$('logout').hidden=true;
+    report(e.message,true);
+  }finally{setBusy(false)}
 });
 $('logout').addEventListener('click',()=>{
   if(busy||(dirty&&!confirm('Discard unsaved edits and lock?')))return;
-  token='';records=[];cover=null;gallery=[];dirty=false;selected=null;form.reset();$('list').replaceChildren();$('gallery-preview').replaceChildren();showCover('');
+  token='';records=[];cover=null;gallery=[];dirty=false;selected=null;HTMLFormElement.prototype.reset.call(form);$('list').replaceChildren();$('gallery-preview').replaceChildren();showCover('');
   $('workspace').hidden=true;$('connect').hidden=false;$('logout').hidden=true;report('Catalogue locked.');
 });
 $('add').addEventListener('click',()=>{if(!busy&&(!dirty||confirm('Discard unsaved edits?')))edit(null)});
-$('reset').addEventListener('click',()=>{if(!busy&&(!dirty||confirm('Discard unsaved edits?')))edit(selected)});
+$('discard-edits').addEventListener('click',()=>{if(!busy&&(!dirty||confirm('Discard unsaved edits?')))edit(selected)});
 $('filter').addEventListener('input',renderList);
 form.addEventListener('input',()=>{dirty=true});
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
@@ -175,7 +184,11 @@ form.addEventListener('submit',async event=>{
     const commit=await api('/git/commits','POST',{message:'Catalogue: '+(old?'update ':'add ')+p.name,tree:updatedTree.sha,parents:[head]});
     report('Publishing to store…');
     await api('/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
-    records=next;head=commit.sha;tree=updatedTree.sha;edit(id);
+    records=next;head=commit.sha;tree=updatedTree.sha;dirty=false;
+    try{edit(id)}catch(e){
+      report('Published to GitHub ('+head.slice(0,7)+'), but the editor could not refresh. Reconnect before editing again.',true);
+      return;
+    }
     report('Published to GitHub ('+head.slice(0,7)+'). Store updates after GitHub Pages deploys; reload the storefront to see changes.');
   }catch(e){report(e.message+' No catalogue update confirmed; reconnect to verify before retrying.',true)}finally{setBusy(false)}
 });
