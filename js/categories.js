@@ -9,6 +9,23 @@ const groups = panel.querySelector('.category-groups');
 const rows = Array.from(groups.querySelectorAll('.category-row'));
 let currentRow = null;
 let rootScroll = 0;
+const desktopPanel = matchMedia('(min-width: 740px)');
+let wasDesktop = desktopPanel.matches;
+const views = Array.from(panel.querySelectorAll('.subcategory-view'));
+
+function selectDesktop(row) {
+  const view = document.getElementById(row.getAttribute('aria-controls'));
+  if (!view) return;
+  stopViewMotion();
+  currentRow = row;
+  title.textContent = 'Categories';
+  groups.hidden = false;
+  back.hidden = true;
+  panel.classList.remove('is-subcategory');
+  rows.forEach(item => item.setAttribute('aria-expanded', String(item === row)));
+  views.forEach(item => { item.hidden = item !== view; });
+}
+
 
 /* Motion stays local to the content; the dialog's own animation is untouched. */
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,11 +60,14 @@ else if (reduceMotion.addListener) reduceMotion.addListener(handleMotionPreferen
 
 
 function showCategory(row) {
-  if (!panel.open || panel.classList.contains('is-folded') || currentRow) return;
+  if (!panel.open || panel.classList.contains('is-folded')) return;
+  if (desktopPanel.matches) { selectDesktop(row); return; }
+  if (currentRow) return;
   const view = document.getElementById(row.getAttribute('aria-controls'));
   if (!view) return;
   rootScroll = panel.scrollTop;
   currentRow = row;
+  row.setAttribute('aria-expanded', 'true');
   title.textContent = row.textContent.trim();
   panel.classList.add('is-subcategory');
   groups.hidden = true;
@@ -61,7 +81,8 @@ function showCategory(row) {
 function showRoot(restoreFocus = false) {
   stopViewMotion();
   const previous = currentRow;
-  panel.querySelectorAll('.subcategory-view').forEach(view => { view.hidden = true; });
+  views.forEach(view => { view.hidden = true; });
+  rows.forEach(row => row.setAttribute('aria-expanded', 'false'));
   title.textContent = 'Categories';
   groups.hidden = false;
   back.hidden = true;
@@ -82,13 +103,17 @@ back.addEventListener('click', () => {
 
 function positionPanel() {
   const header = trigger.closest('header').getBoundingClientRect();
-  panel.style.setProperty('--panel-left', trigger.getBoundingClientRect().left + 'px');
+  const width = Math.min(760, window.innerWidth * .9);
+  const left = Math.max(12, Math.min(trigger.getBoundingClientRect().left, window.innerWidth - width - 12));
+  panel.style.setProperty('--panel-left', left + 'px');
   panel.style.setProperty('--panel-top', Math.max(8, header.bottom + 8) + 'px');
 }
 
 trigger.disabled = false;
 trigger.addEventListener('click', () => {
   showRoot();
+  wasDesktop = desktopPanel.matches;
+  if (wasDesktop) selectDesktop(rows[0]);
   positionPanel();
   panel.classList.add('is-folded');
   panel.showModal();
@@ -101,7 +126,14 @@ trigger.addEventListener('click', () => {
 });
 
 window.addEventListener('resize', () => {
-  if (panel.open) positionPanel();
+  if (!panel.open) return;
+  if (wasDesktop !== desktopPanel.matches) {
+    wasDesktop = desktopPanel.matches;
+    showRoot();
+    if (wasDesktop) selectDesktop(rows[0]);
+    title.focus({ preventScroll: true });
+  }
+  positionPanel();
 });
 
 closeButton.addEventListener('click', closePanel);

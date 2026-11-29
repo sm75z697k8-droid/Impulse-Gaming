@@ -36,19 +36,21 @@
   <button type="button" class="drawer-account" disabled aria-label="Account (coming soon)">
     <img class="header-button-icon" src="./assets/icons/tabler/user.svg" width="24" height="24" alt="" aria-hidden="true"><span>Account</span><small>Coming soon</small>
   </button>
+  <div class="category-browser">
   <div class="category-groups">
     <div class="category-column">
-    <button type="button" class="category-row" data-category="video-games" aria-controls="sub-video-games"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/disc.svg" alt="" width="22" height="22"></span><span>Video Games</span></button>
-    <button type="button" class="category-row" data-category="consoles" aria-controls="sub-consoles"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/device-desktop.svg" alt="" width="22" height="22"></span><span>Consoles</span></button>
-    <button type="button" class="category-row" data-category="controllers" aria-controls="sub-controllers"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/device-gamepad-2.svg" alt="" width="22" height="22"></span><span>Controllers</span></button>
+    <button type="button" class="category-row" data-category="video-games" aria-expanded="false" aria-controls="sub-video-games"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/disc.svg" alt="" width="22" height="22"></span><span>Video Games</span></button>
+    <button type="button" class="category-row" data-category="consoles" aria-expanded="false" aria-controls="sub-consoles"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/device-desktop.svg" alt="" width="22" height="22"></span><span>Consoles</span></button>
+    <button type="button" class="category-row" data-category="controllers" aria-expanded="false" aria-controls="sub-controllers"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/device-gamepad-2.svg" alt="" width="22" height="22"></span><span>Controllers</span></button>
     </div>
     <div class="category-column">
-    <button type="button" class="category-row" data-category="pc-hardware" aria-controls="sub-pc-hardware"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/cpu.svg" alt="" width="22" height="22"></span><span>PC Hardware</span></button>
-    <button type="button" class="category-row" data-category="gaming-peripherals" aria-controls="sub-gaming-peripherals"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/keyboard.svg" alt="" width="22" height="22"></span><span>Gaming Peripherals</span></button>
-    <button type="button" class="category-row" data-category="collectibles" aria-controls="sub-collectibles"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/package.svg" alt="" width="22" height="22"></span><span>Blind Boxes & Collectibles</span></button>
+    <button type="button" class="category-row" data-category="pc-hardware" aria-expanded="false" aria-controls="sub-pc-hardware"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/cpu.svg" alt="" width="22" height="22"></span><span>PC Hardware</span></button>
+    <button type="button" class="category-row" data-category="gaming-peripherals" aria-expanded="false" aria-controls="sub-gaming-peripherals"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/keyboard.svg" alt="" width="22" height="22"></span><span>Gaming Peripherals</span></button>
+    <button type="button" class="category-row" data-category="collectibles" aria-expanded="false" aria-controls="sub-collectibles"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/package.svg" alt="" width="22" height="22"></span><span>Blind Boxes & Collectibles</span></button>
     </div>
   </div>
-  <section class="subcategory-view" id="sub-video-games" hidden aria-labelledby="category-title">
+  <section class="subcategory-view" id="sub-video-games" hidden aria-labelledby="heading-video-games">
+      <h3 class="subcategory-heading" id="heading-video-games">Video Games</h3>
       <ul>
         <li>PlayStation games</li>
         <li>Nintendo games</li>
@@ -57,7 +59,8 @@
       </ul>
       <p class="subcategory-note">Product listings coming soon.</p>
     </section>
-  <section class="subcategory-view" id="sub-consoles" hidden aria-labelledby="category-title">
+  <section class="subcategory-view" id="sub-consoles" hidden aria-labelledby="heading-consoles">
+      <h3 class="subcategory-heading" id="heading-consoles">Consoles</h3>
       <ul>
         <li>PlayStation</li>
         <li>Nintendo</li>
@@ -66,7 +69,8 @@
       </ul>
       <p class="subcategory-note">Product listings coming soon.</p>
     </section>
-  <section class="subcategory-view" id="sub-controllers" hidden aria-labelledby="category-title">
+  <section class="subcategory-view" id="sub-controllers" hidden aria-labelledby="heading-controllers">
+      <h3 class="subcategory-heading" id="heading-controllers">Controllers</h3>
       <ul>
         <li>Gamepads</li>
         <li>Arcade sticks</li>
@@ -74,7 +78,8 @@
       </ul>
       <p class="subcategory-note">Product listings coming soon.</p>
     </section>
-  <section class="subcategory-view" id="sub-pc-hardware" hidden aria-labelledby="category-title">
+  <section class="subcategory-view" id="sub-pc-hardware" hidden aria-labelledby="heading-pc-hardware">
+      <h3 class="subcategory-heading" id="heading-pc-hardware">PC Hardware</h3>
       <ul>
         <li>Graphics cards</li>
         <li>Processors</li>
@@ -83,7 +88,8 @@
       </ul>
       <p class="subcategory-note">Product listings coming soon.</p>
     </section>
-  <section class="subcategory-view" id="sub-gaming-peripherals" hidden aria-labelledby="category-title">
+  <section class="subcategory-view" id="sub-gaming-peripherals" hidden aria-labelledby="heading-gaming-peripherals">
+      <h3 class="subcategory-heading" id="heading-gaming-peripherals">Gaming Peripherals</h3>
       <ul>
         <li>Keyboards</li>
         <li>Mice</li>
@@ -92,7 +98,8 @@
       </ul>
       <p class="subcategory-note">Product listings coming soon.</p>
     </section>
-  <section class="subcategory-view" id="sub-collectibles" hidden aria-labelledby="category-title">
+  <section class="subcategory-view" id="sub-collectibles" hidden aria-labelledby="heading-collectibles">
+      <h3 class="subcategory-heading" id="heading-collectibles">Blind Boxes &amp; Collectibles</h3>
       <ul>
         <li>Blind boxes</li>
         <li>Figures</li>
@@ -100,6 +107,7 @@
       </ul>
       <p class="subcategory-note">Product listings coming soon.</p>
     </section>
+  </div>
 </dialog>
 </body>
 </html>
