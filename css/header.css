@@ -158,12 +158,9 @@ header[aria-label="Store header"].is-scrolled {
 /* Header 1.10.2 — account control, without crowding the shopping bar. */
 .bar > .account { display: none; grid-area: account; justify-self: end; width: 46px; padding: 0 }
 @media (min-width: 390px) and (max-width: 739.98px) and (orientation: portrait) {
-  header[aria-label="Store header"] {
-    --mobile-logo-width: min(clamp(156px,43vw,184px), calc(100vw - 248px));
-  }
   header:not(.is-compact) .bar {
-    grid-template-areas: "menu . logo account cart" "search search search search search";
-    grid-template-columns: 46px 46px minmax(0,1fr) 46px 46px;
+    grid-template-areas: "menu logo account cart" "search search search search";
+    grid-template-columns: 46px minmax(0,1fr) 46px 46px;
     column-gap: 8px;
   }
   header:not(.is-compact) .bar > .account { display: inline-flex }
