@@ -61,6 +61,7 @@ else if (reduceMotion.addListener) reduceMotion.addListener(handleMotionPreferen
 
 function showCategory(row) {
   if (!panel.open || panel.classList.contains('is-folded')) return;
+  syncPanelMode();
   if (desktopPanel.matches) { selectDesktop(row); return; }
   if (currentRow) return;
   const view = document.getElementById(row.getAttribute('aria-controls'));
@@ -72,7 +73,7 @@ function showCategory(row) {
   panel.classList.add('is-subcategory');
   groups.hidden = true;
   back.hidden = false;
-  view.hidden = false;
+  views.forEach(item => { item.hidden = item !== view; });
   panel.scrollTop = 0;
   title.focus({ preventScroll: true });
   animateView(view, 1);
@@ -125,16 +126,24 @@ trigger.addEventListener('click', () => {
   panel.querySelector('#category-title').focus({ preventScroll: true });
 });
 
-window.addEventListener('resize', () => {
-  if (!panel.open) return;
-  if (wasDesktop !== desktopPanel.matches) {
-    wasDesktop = desktopPanel.matches;
+function syncPanelMode() {
+  if (!panel.open || panel.classList.contains('is-folded')) return;
+  const nextDesktop = desktopPanel.matches;
+  if (wasDesktop !== nextDesktop) {
+    wasDesktop = nextDesktop;
     showRoot();
-    if (wasDesktop) selectDesktop(rows[0]);
+    if (nextDesktop) selectDesktop(rows[0]);
     title.focus({ preventScroll: true });
   }
   positionPanel();
-});
+}
+
+// Listen to the actual layout breakpoint, not only window resize events.
+if (desktopPanel.addEventListener) desktopPanel.addEventListener('change', syncPanelMode);
+else if (desktopPanel.addListener) desktopPanel.addListener(syncPanelMode);
+window.addEventListener('resize', syncPanelMode);
+window.addEventListener('pageshow', syncPanelMode);
+window.visualViewport?.addEventListener('resize', syncPanelMode);
 
 closeButton.addEventListener('click', closePanel);
 panel.addEventListener('cancel', event => {

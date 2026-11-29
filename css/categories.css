@@ -187,3 +187,9 @@
   .shopping-shortcut img { grid-row: span 2 }
   .shopping-shortcut small { grid-column: 2 }
 }
+
+/* Navigation 2.6.5 — portrait root must never expose a desktop selection. */
+@media not all and (min-width: 740px) {
+  #category-panel:not(.is-subcategory) .subcategory-view { display: none }
+  #category-panel.is-subcategory .category-groups { display: none }
+}
