@@ -25,14 +25,18 @@
 .category-close:active { background: #303035 }
 @media (hover: hover) and (pointer: fine) { .category-close:hover { background: #2b2b30 } }
 .category-groups { display: grid; align-items: start }
-.category-column details { border: 0 }
-.category-column details + details { margin-top: 4px }
-.category-column summary {
+.category-column { display: grid; gap: 4px }
+.category-column .category-row {
   display: grid;
   grid-template-columns: 40px minmax(0,1fr) 12px;
   align-items: center;
   gap: 12px;
   min-height: 56px;
+  height: auto;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
   padding: 8px 4px;
   border-radius: 12px;
   font: 500 16px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -42,19 +46,14 @@
 }
 .category-icon-tile { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #242427 }
 .category-icon { display: block; width: 22px; height: 22px; object-fit: contain }
-.category-column summary:active { background: #242427 }
-@media (hover: hover) and (pointer: fine) { .category-column summary:hover { background: #202023 } }
-.category-column summary::-webkit-details-marker { display: none }
-.category-column summary::after {
+.category-column .category-row:active { background: #242427 }
+@media (hover: hover) and (pointer: fine) { .category-column .category-row:hover { background: #202023 } }
+.category-column .category-row::after {
   content: ""; justify-self: center; width: 8px; height: 8px; border: solid #aaa6ab;
-  border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+  border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg);
 }
-.category-column details[open] summary::after { transform: rotate(225deg) }
-.category-column details[open] .category-icon-tile { background: #39252b }
-.category-column details[open] summary::after { border-color: #ff6877 }
-.category-column ul { margin: 2px 0 12px 24px; padding: 0 0 0 27px; list-style: none; border-left: 1px solid #3b3b42; color: #d4d0d4; font-size: 15px; line-height: 1.9 }
 #category-panel :focus-visible { outline: 2px solid #bdbdc5; outline-offset: 2px }
-#category-panel summary:focus-visible { border-radius: 10px }
+#category-panel .category-row:focus-visible { border-radius: 10px }
 #category-panel .category-close:focus-visible { border-radius: 50% }
 /* Initial focus is on the static dialog heading, not an actionable control. */
 #category-title:focus { outline: none }
@@ -112,3 +111,20 @@
 @media (min-width: 390px) and (max-width: 739.98px) and (orientation: portrait) {
   header:not(.is-compact) ~ #category-panel .drawer-account { display: none }
 }
+
+/* Navigation 2.4 — dedicated category views. */
+#category-panel [hidden] { display: none !important }
+.category-heading h2 { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.category-back {
+  flex: 0 0 46px; width: 46px; height: 46px; padding: 0;
+  border: 0; border-radius: 50%; background: #202023; cursor: pointer;
+}
+.category-back:active { background: #303035 }
+@media (hover: hover) and (pointer: fine) { .category-back:hover { background: #2b2b30 } }
+#category-panel.is-subcategory .drawer-account { display: none }
+.subcategory-view ul { margin: 0; padding: 0; list-style: none }
+.subcategory-view li {
+  min-height: 52px; display: flex; align-items: center; padding: 12px 4px;
+  border-bottom: 1px solid #303035; font-size: 16px; color: #d4d0d4;
+}
+.subcategory-note { font-size: 13px; color: #bdbdc5; margin: 20px 4px 4px }

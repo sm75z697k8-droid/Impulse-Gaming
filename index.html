@@ -32,68 +32,74 @@
   <p>End of scroll test. The header should still be visible above.</p>
 </main>
 <dialog id="category-panel" aria-labelledby="category-title">
-  <div class="category-heading"><h2 id="category-title" tabindex="-1" autofocus>Categories</h2><button type="button" class="category-close" aria-label="Close categories">×</button></div>
+  <div class="category-heading"><button type="button" class="category-back" aria-label="Back to categories" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><h2 id="category-title" tabindex="-1" autofocus>Categories</h2><button type="button" class="category-close" aria-label="Close categories">×</button></div>
   <button type="button" class="drawer-account" disabled aria-label="Account (coming soon)">
     <img class="header-button-icon" src="./assets/icons/tabler/user.svg" width="24" height="24" alt="" aria-hidden="true"><span>Account</span><small>Coming soon</small>
   </button>
   <div class="category-groups">
     <div class="category-column">
-    <details>
-      <summary><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/disc.svg" alt="" width="22" height="22"></span><span>Video Games</span></summary>
+    <button type="button" class="category-row" data-category="video-games" aria-controls="sub-video-games"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/disc.svg" alt="" width="22" height="22"></span><span>Video Games</span></button>
+    <button type="button" class="category-row" data-category="consoles" aria-controls="sub-consoles"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/device-desktop.svg" alt="" width="22" height="22"></span><span>Consoles</span></button>
+    <button type="button" class="category-row" data-category="controllers" aria-controls="sub-controllers"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/device-gamepad-2.svg" alt="" width="22" height="22"></span><span>Controllers</span></button>
+    </div>
+    <div class="category-column">
+    <button type="button" class="category-row" data-category="pc-hardware" aria-controls="sub-pc-hardware"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/cpu.svg" alt="" width="22" height="22"></span><span>PC Hardware</span></button>
+    <button type="button" class="category-row" data-category="gaming-peripherals" aria-controls="sub-gaming-peripherals"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/keyboard.svg" alt="" width="22" height="22"></span><span>Gaming Peripherals</span></button>
+    <button type="button" class="category-row" data-category="collectibles" aria-controls="sub-collectibles"><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/package.svg" alt="" width="22" height="22"></span><span>Blind Boxes & Collectibles</span></button>
+    </div>
+  </div>
+  <section class="subcategory-view" id="sub-video-games" hidden aria-labelledby="category-title">
       <ul>
         <li>PlayStation games</li>
         <li>Nintendo games</li>
         <li>Xbox games</li>
         <li>PC games</li>
       </ul>
-    </details>
-    <details>
-      <summary><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/device-desktop.svg" alt="" width="22" height="22"></span><span>Consoles</span></summary>
+      <p class="subcategory-note">Product listings coming soon.</p>
+    </section>
+  <section class="subcategory-view" id="sub-consoles" hidden aria-labelledby="category-title">
       <ul>
         <li>PlayStation</li>
         <li>Nintendo</li>
         <li>Xbox</li>
         <li>Handheld consoles</li>
       </ul>
-    </details>
-    <details>
-      <summary><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/device-gamepad-2.svg" alt="" width="22" height="22"></span><span>Controllers</span></summary>
+      <p class="subcategory-note">Product listings coming soon.</p>
+    </section>
+  <section class="subcategory-view" id="sub-controllers" hidden aria-labelledby="category-title">
       <ul>
         <li>Gamepads</li>
         <li>Arcade sticks</li>
         <li>Racing wheels</li>
       </ul>
-    </details>
-    </div>
-    <div class="category-column">
-    <details>
-      <summary><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/cpu.svg" alt="" width="22" height="22"></span><span>PC Hardware</span></summary>
+      <p class="subcategory-note">Product listings coming soon.</p>
+    </section>
+  <section class="subcategory-view" id="sub-pc-hardware" hidden aria-labelledby="category-title">
       <ul>
         <li>Graphics cards</li>
         <li>Processors</li>
         <li>Memory</li>
         <li>Storage</li>
       </ul>
-    </details>
-    <details>
-      <summary><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/keyboard.svg" alt="" width="22" height="22"></span><span>Gaming Peripherals</span></summary>
+      <p class="subcategory-note">Product listings coming soon.</p>
+    </section>
+  <section class="subcategory-view" id="sub-gaming-peripherals" hidden aria-labelledby="category-title">
       <ul>
         <li>Keyboards</li>
         <li>Mice</li>
         <li>Headsets</li>
         <li>Monitors</li>
       </ul>
-    </details>
-    <details>
-      <summary><span class="category-icon-tile" aria-hidden="true"><img class="category-icon" src="./assets/icons/tabler/package.svg" alt="" width="22" height="22"></span><span>Blind Boxes & Collectibles</span></summary>
+      <p class="subcategory-note">Product listings coming soon.</p>
+    </section>
+  <section class="subcategory-view" id="sub-collectibles" hidden aria-labelledby="category-title">
       <ul>
         <li>Blind boxes</li>
         <li>Figures</li>
         <li>Plush toys</li>
       </ul>
-    </details>
-    </div>
-  </div>
+      <p class="subcategory-note">Product listings coming soon.</p>
+    </section>
 </dialog>
 </body>
 </html>

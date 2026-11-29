@@ -2,6 +2,44 @@ const trigger = document.querySelector('.menu');
 const panel = document.querySelector('#category-panel');
 const closeButton = panel.querySelector('.category-close');
 
+
+const title = panel.querySelector('#category-title');
+const back = panel.querySelector('.category-back');
+const groups = panel.querySelector('.category-groups');
+const rows = Array.from(groups.querySelectorAll('.category-row'));
+let currentRow = null;
+let rootScroll = 0;
+
+function showCategory(row) {
+  if (panel.classList.contains('is-folded')) return;
+  const view = document.getElementById(row.getAttribute('aria-controls'));
+  if (!view) return;
+  rootScroll = panel.scrollTop;
+  currentRow = row;
+  title.textContent = row.textContent.trim();
+  panel.classList.add('is-subcategory');
+  groups.hidden = true;
+  back.hidden = false;
+  view.hidden = false;
+  panel.scrollTop = 0;
+  title.focus({ preventScroll: true });
+}
+
+function showRoot(restoreFocus = false) {
+  const previous = currentRow;
+  panel.querySelectorAll('.subcategory-view').forEach(view => { view.hidden = true; });
+  title.textContent = 'Categories';
+  groups.hidden = false;
+  back.hidden = true;
+  panel.classList.remove('is-subcategory');
+  currentRow = null;
+  panel.scrollTop = restoreFocus ? rootScroll : 0;
+  if (restoreFocus && previous) previous.focus({ preventScroll: true });
+}
+
+rows.forEach(row => row.addEventListener('click', () => showCategory(row)));
+back.addEventListener('click', () => showRoot(true));
+
 function positionPanel() {
   const header = trigger.closest('header').getBoundingClientRect();
   panel.style.setProperty('--panel-left', trigger.getBoundingClientRect().left + 'px');
@@ -10,6 +48,7 @@ function positionPanel() {
 
 trigger.disabled = false;
 trigger.addEventListener('click', () => {
+  showRoot();
   positionPanel();
   panel.classList.add('is-folded');
   panel.showModal();
@@ -60,6 +99,7 @@ function closePanel() {
 
 function finishClose() {
   panel.close();
+  showRoot();
   panel.classList.remove('is-folded');
   document.documentElement.classList.remove('categories-open');
   trigger.setAttribute('aria-expanded', 'false');
