@@ -10,8 +10,40 @@ const rows = Array.from(groups.querySelectorAll('.category-row'));
 let currentRow = null;
 let rootScroll = 0;
 
+/* Motion stays local to the content; the dialog's own animation is untouched. */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let viewAnimation = null;
+
+function stopViewMotion() {
+  if (viewAnimation) viewAnimation.cancel();
+  viewAnimation = null;
+}
+
+function animateView(view, direction) {
+  stopViewMotion();
+  if (reduceMotion.matches || typeof view.animate !== 'function') return;
+  const animation = view.animate(
+    [
+      { transform: 'translateX(' + (direction * 24) + 'px)', opacity: .35 },
+      { transform: 'translateX(0)', opacity: 1 }
+    ],
+    { duration: 240, easing: 'cubic-bezier(.22,.61,.36,1)' }
+  );
+  viewAnimation = animation;
+  const clear = () => { if (viewAnimation === animation) viewAnimation = null; };
+  animation.onfinish = clear;
+  animation.oncancel = clear;
+}
+
+function handleMotionPreference() {
+  if (reduceMotion.matches) stopViewMotion();
+}
+if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', handleMotionPreference);
+else if (reduceMotion.addListener) reduceMotion.addListener(handleMotionPreference);
+
+
 function showCategory(row) {
-  if (panel.classList.contains('is-folded')) return;
+  if (!panel.open || panel.classList.contains('is-folded') || currentRow) return;
   const view = document.getElementById(row.getAttribute('aria-controls'));
   if (!view) return;
   rootScroll = panel.scrollTop;
@@ -23,9 +55,11 @@ function showCategory(row) {
   view.hidden = false;
   panel.scrollTop = 0;
   title.focus({ preventScroll: true });
+  animateView(view, 1);
 }
 
 function showRoot(restoreFocus = false) {
+  stopViewMotion();
   const previous = currentRow;
   panel.querySelectorAll('.subcategory-view').forEach(view => { view.hidden = true; });
   title.textContent = 'Categories';
@@ -34,11 +68,17 @@ function showRoot(restoreFocus = false) {
   panel.classList.remove('is-subcategory');
   currentRow = null;
   panel.scrollTop = restoreFocus ? rootScroll : 0;
-  if (restoreFocus && previous) previous.focus({ preventScroll: true });
+  if (restoreFocus && previous) {
+    previous.focus({ preventScroll: true });
+    // Do not fade the focused row when navigating with a keyboard.
+    if (!previous.matches(':focus-visible')) animateView(groups, -1);
+  }
 }
 
 rows.forEach(row => row.addEventListener('click', () => showCategory(row)));
-back.addEventListener('click', () => showRoot(true));
+back.addEventListener('click', () => {
+  if (panel.open && !panel.classList.contains('is-folded') && currentRow) showRoot(true);
+});
 
 function positionPanel() {
   const header = trigger.closest('header').getBoundingClientRect();
@@ -78,6 +118,7 @@ panel.addEventListener('click', event => {
 
 function closePanel() {
   if (!panel.open || panel.classList.contains('is-folded')) return;
+  stopViewMotion();
   panel.classList.add('is-folded');
   const duration = parseFloat(getComputedStyle(panel).transitionDuration) * 1000;
   if (duration > 0) {
