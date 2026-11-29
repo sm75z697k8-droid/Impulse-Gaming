@@ -1,4 +1,4 @@
-import { products } from './catalogue.js?v=3.2.1';
+import { products } from './catalogue.js?v=3.2.3';
 
 (() => {
   const grid = document.querySelector('#product-preview-grid');
@@ -21,7 +21,7 @@ import { products } from './catalogue.js?v=3.2.1';
     }, { once: true });
     image.referrerPolicy = 'no-referrer';
     image.src = product.image;
-    card.querySelector('.product-category').textContent = product.category;
+    card.querySelector('.product-brand').textContent = product.brand || product.category;
     card.querySelector('.product-name').textContent = product.name;
     card.querySelector('.product-price').textContent = formatPrice.format(product.priceSen / 100);
     fragment.append(card);

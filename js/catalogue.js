@@ -4,6 +4,7 @@ export const products = [
   {
     "id": "demo-dualsense-midnight-black",
     "category": "Controllers · PS5",
+    "brand": "PlayStation",
     "name": "DualSense Wireless Controller – Midnight Black",
     "priceSen": 36900,
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Playstation_5_DualSense_controller_in_Midnight_Black%2C_2026-02-07_%28front%29.jpg/960px-Playstation_5_DualSense_controller_in_Midnight_Black%2C_2026-02-07_%28front%29.jpg",
@@ -18,6 +19,7 @@ export const products = [
   {
     "id": "demo-nintendo-switch-oled",
     "category": "Consoles · Nintendo",
+    "brand": "Nintendo",
     "name": "Nintendo Switch OLED – White",
     "priceSen": 109900,
     "image": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/ncom/en_US/products/hardware/nintendo-switch-oled-model-white-set/115461-switch-oled-white-boxart-1200x675",
