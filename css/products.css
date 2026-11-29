@@ -1,0 +1,42 @@
+/* Step 3.1 — reusable product cards. Scoped to the storefront. */
+.product-card-preview {
+  --product-surface: #161619;
+  --product-border: #29292e;
+  --product-text: #fafafa;
+  --product-muted: #a1a1aa;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px));
+  color: var(--product-text);
+}
+.product-card-preview h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600 }
+.product-preview-note { margin: 0 0 20px; font-size: 13px; line-height: 1.5; color: var(--product-muted) }
+.product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.product-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--product-border);
+  border-radius: 16px;
+  background: var(--product-surface);
+}
+.product-media { aspect-ratio: 1; background: #ededee; overflow: hidden }
+.product-media img { display: block; width: 100%; height: 100%; object-fit: contain }
+.product-info { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 12px }
+.product-category { margin: 0; font-size: 12px; line-height: 1.4; color: var(--product-muted); overflow-wrap: anywhere }
+.product-name { margin: 0; font-size: 15px; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere }
+.product-price { margin: auto 0 0; padding-top: 8px; font-size: clamp(16px, 4vw, 20px); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+@media (max-width: 359px) {
+  .product-grid { gap: 8px }
+  .product-info { padding: 10px }
+}
+@media (min-width: 740px) {
+  .product-card-preview { padding: 32px max(clamp(20px,3vw,40px), env(safe-area-inset-right, 0px)) 48px max(clamp(20px,3vw,40px), env(safe-area-inset-left, 0px)) }
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+  .product-info { padding: 16px }
+}
+@media (min-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px }
+}
+#scroll-preview:target ~ .product-card-preview { display: none }

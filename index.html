@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0c0e">
-<title>Impulse Gaming | Store header preview</title>
+<title>Impulse Gaming | Store preview</title>
 <link rel="stylesheet" href="./css/header.css">
 <link rel="stylesheet" href="./css/categories.css?v=2.7">
 <script defer src="./js/categories.js?v=2.7"></script>
 <script defer src="./js/header.js"></script>
+<link rel="stylesheet" href="./css/products.css?v=3.1">
+<script defer src="./js/products.js?v=3.1"></script>
 </head>
 <body>
 <header aria-label="Store header">
@@ -27,9 +29,27 @@
     <span class="button-label">Cart</span></button>
 </div>
 </header>
-<main id="scroll-preview" class="header-scroll-preview">
+<main>
+<section id="scroll-preview" class="header-scroll-preview">
   <div><h1>Sticky header test</h1><p>Demo only. Scroll down to try the compact mobile header, then return to the top to restore the logo. Try opening Categories while scrolling.</p></div>
   <p>End of scroll test. The header should still be visible above.</p>
+</section>
+  <section class="product-card-preview" aria-labelledby="product-preview-heading">
+    <h1 id="product-preview-heading">Product card preview</h1>
+    <p class="product-preview-note">Demo products, illustrative images and sample prices. Not available for purchase.</p>
+    <div class="product-grid" id="product-preview-grid"></div>
+    <noscript><p>Enable JavaScript to view the sample product cards.</p></noscript>
+    <template id="product-card-template">
+      <article class="product-card">
+        <div class="product-media"><img width="320" height="320" alt="" decoding="async"></div>
+        <div class="product-info">
+          <p class="product-category"></p>
+          <h2 class="product-name"></h2>
+          <p class="product-price"></p>
+        </div>
+      </article>
+    </template>
+  </section>
 </main>
 <dialog id="category-panel" aria-labelledby="category-title">
   <div class="category-heading"><button type="button" class="category-back" aria-label="Back to categories" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><h2 id="category-title" tabindex="-1" autofocus>Explore</h2><button type="button" class="category-close" aria-label="Close categories">×</button></div>
