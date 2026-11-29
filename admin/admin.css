@@ -44,3 +44,7 @@ fieldset{border:0;border-top:1px solid #303035;min-width:0;padding:12px 0 20px;m
 .gallery img{width:64px;height:64px;object-fit:contain;background:white;border-radius:8px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:480px){.actions>*{flex:1}.panel{padding:14px}}
+
+/* Admin 1.1.0 — visible publishing feedback. */
+#editor-status:not(:empty){padding:12px;background:#202023;border:1px solid #404047;border-radius:12px;color:#e4e4e7;overflow-wrap:anywhere}
+#editor-status[data-error=true]{color:#ff9ca5;border-color:#9a3844}

@@ -8,13 +8,13 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' https: data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Impulse Gaming | Catalogue Studio</title>
-<link rel="stylesheet" href="./admin.css?v=1">
-<script type="module" src="./admin.js?v=1.0.1"></script>
+<link rel="stylesheet" href="./admin.css?v=1.1.0">
+<script type="module" src="./admin.js?v=1.1.0"></script>
 </head>
 <body>
 <header class="top"><img src="../assets/images/impulse-gaming.png" alt="Impulse Gaming"><div class="top-links"><a href="../">Store preview</a><button id="logout" type="button" hidden>Lock</button></div></header>
 <main>
-<div class="intro"><p class="eyebrow">STORE MANAGEMENT</p><h1>Catalogue Studio</h1><p>Manage your products, images, prices and visibility.</p></div>
+<div class="intro"><p class="eyebrow">STORE MANAGEMENT</p><h1>Catalogue Studio</h1><p class="small">Admin V1.1.0</p><p>Manage your products, images, prices and visibility.</p></div>
 <section class="panel" id="connect">
 <h2>Connect to GitHub</h2>
 <p>Publishing is protected by GitHub repository permissions. Use a fine-grained token restricted to Impulse-Gaming with Contents read and write access. The token stays in this tab’s memory; it is never saved or committed.</p>
@@ -26,7 +26,7 @@
 <div id="workspace" hidden class="workspace">
 <section class="panel library"><div class="heading"><h2>Products</h2><button id="add" type="button" class="primary">+ Add</button></div><label for="filter" class="small">Find products</label><input id="filter" type="search" placeholder="Search name or brand"><div id="list" class="list"></div></section>
 <section class="panel editor"><h2 id="editor-title">Edit product</h2><p class="small">Changes stay in this tab until you publish. Publishing updates the shared store catalogue.</p>
-<form id="editor">
+<form id="editor" novalidate>
 <fieldset><legend>Product information</legend>
 <label for="name">Product name</label><input id="name" maxlength="180" required>
 <div class="pair"><div><label for="brand">Brand</label><input id="brand" maxlength="60" required></div><div><label for="category">Category</label><select id="category" required><option value="video-games">Video Games</option><option value="consoles">Consoles</option><option value="controllers">Controllers</option><option value="pc-hardware">PC Hardware</option><option value="gaming-peripherals">Gaming Peripherals</option><option value="collectibles">Blind Boxes &amp; Collectibles</option></select></div></div>
@@ -52,7 +52,8 @@
 <label class="check"><input type="checkbox" name="placement" value="deals"> Deals &amp; Offers (future)</label>
 <p class="small">Published products are assigned to their category automatically in the future category page. Only the current product preview is connected today. Hidden items are not private.</p>
 </fieldset>
-<p id="editor-status" class="small" aria-live="polite"></p>
+<p class="small">Publish changes saves directly to the public store repository.</p>
+<p id="editor-status" class="small" role="status" aria-live="polite" aria-atomic="true"></p>
 <div class="actions"><button id="reset" type="button">Discard edits</button><button id="save" type="submit" class="primary">Publish changes</button></div>
 </form></section>
 </div>

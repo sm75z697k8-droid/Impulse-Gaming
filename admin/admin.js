@@ -14,12 +14,29 @@ function parseSen(value) {
   const [ringgit, cents='']=text.split('.');
   return Number(ringgit)*100+Number(cents.padEnd(2,'0'));
 }
-function setBusy(value){busy=value;for(const el of document.querySelectorAll('button,input,select,textarea'))el.disabled=value}
+function setBusy(value, publishing=false){
+  busy=value;
+  for(const el of document.querySelectorAll('button,input,select,textarea'))el.disabled=value;
+  $('save').textContent=publishing?'Publishing…':'Publish changes';
+  form.setAttribute('aria-busy',String(publishing));
+}
 async function api(path,method='GET',body){
   if(!token)throw new Error('Connect to GitHub first.');
-  const response=await fetch(ROOT+path,{method,cache:'no-store',redirect:'error',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},...(body===undefined?{}:{body:JSON.stringify(body)})});
-  if(!response.ok)throw new Error('GitHub request failed ('+response.status+'). Check token permissions or repository changes.');
-  return response.json();
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),45000);
+  try{
+    const response=await fetch(ROOT+path,{method,cache:'no-store',redirect:'error',signal:controller.signal,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},...(body===undefined?{}:{body:JSON.stringify(body)})});
+    if(!response.ok){
+      const step=path.startsWith('/git/blobs')?'upload file':path.startsWith('/git/trees')?'prepare changes':path.startsWith('/git/commits')?'create commit':path.startsWith('/git/refs/')?'publish commit':'read catalogue';
+      const reason=response.status===401?'Your token is invalid or expired.':response.status===403?'GitHub denied access. Check Contents: Read and write, repository access, or branch rules.':response.status===404?'Repository or resource not accessible. Check the selected repository and token permissions.':response.status===409||response.status===422?'GitHub rejected the change. Reconnect to check the latest catalogue and branch rules.':response.status===429?'GitHub rate limit reached. Try again later.':'Unexpected GitHub response.';
+      throw new Error('Could not '+step+' (HTTP '+response.status+'). '+reason);
+    }
+    return await response.json();
+  }catch(e){
+    if(e.name==='AbortError')throw new Error('GitHub request timed out. Reconnect to verify whether the change was saved.');
+    if(e instanceof TypeError)throw new Error('Could not reach GitHub. Check your connection and try again.');
+    throw e;
+  }finally{clearTimeout(timer)}
 }
 function decode(content){return new TextDecoder().decode(Uint8Array.from(atob(content.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
 async function load(){
@@ -108,17 +125,22 @@ async function blobEntry(path,content,encoding){
   return {path,mode:'100644',type:'blob',sha:result.sha};
 }
 form.addEventListener('submit',async event=>{
-  event.preventDefault();if(busy||!token)return;
+  event.preventDefault();
+  if(busy){report('Another operation is still running.');return}
+  if(!token){report('Connect to GitHub before publishing.',true);return}
+  report('Checking product information…');
   const old=records.find(p=>p.id===selected);
   let priceSen,originalPriceSen;
   try{
+    if(!$('name').value.trim())throw new Error('Enter the product name.');
+    if(!$('brand').value.trim())throw new Error('Enter the brand.');
+    if(!Object.prototype.hasOwnProperty.call(categories,$('category').value))throw new Error('Choose a product category.');
+    if(!$('price').value.trim())throw new Error('Enter the selling price in RM.');
     priceSen=parseSen($('price').value);
     if($('original').value.trim()){originalPriceSen=parseSen($('original').value);if(originalPriceSen<=priceSen)throw new Error('Original price must exceed selling price.')}
-    if(!$('name').value.trim()||!$('brand').value.trim())throw new Error('Enter product name and brand.');
     if(!cover&&!old?.image)throw new Error('Choose a cover image.');
   }catch(e){report(e.message,true);return}
-  if(!confirm('Publish these changes to the public repository and store?'))return;
-  setBusy(true);
+  setBusy(true,true);
   try{
     report('Checking catalogue version…');
     const latest=await api('/git/ref/heads/main');if(latest.object.sha!==head)throw new Error('Repository changed since you connected. Your edits are still here. Copy them if needed, then reconnect to load the latest version.');
@@ -145,9 +167,13 @@ form.addEventListener('submit',async event=>{
     }
     if(gallery.length){p.gallery=[...(p.gallery||[])];for(let i=0;i<gallery.length;i++){report('Uploading gallery '+(i+1)+' of '+gallery.length+'…');p.gallery.push({image:await upload(gallery[i],'gallery'),alt:p.name+' – gallery image '+(p.gallery.length+1)});}}
     const next=old?records.map(item=>item.id===id?p:item):[p,...records];
+    report('Saving product information…');
     entries.push(await blobEntry(FILE,JSON.stringify(next,null,2)+'\n','utf-8'));
+    report('Preparing catalogue update…');
     const updatedTree=await api('/git/trees','POST',{base_tree:tree,tree:entries});
+    report('Creating GitHub commit…');
     const commit=await api('/git/commits','POST',{message:'Catalogue: '+(old?'update ':'add ')+p.name,tree:updatedTree.sha,parents:[head]});
+    report('Publishing to store…');
     await api('/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
     records=next;head=commit.sha;tree=updatedTree.sha;edit(id);
     report('Published to GitHub ('+head.slice(0,7)+'). Store updates after GitHub Pages deploys; reload the storefront to see changes.');
