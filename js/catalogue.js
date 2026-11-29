@@ -14,7 +14,9 @@ export const products = [
       "source": "https://commons.wikimedia.org/wiki/File:Playstation_5_DualSense_controller_in_Midnight_Black,_2026-02-07_(front).jpg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-    }
+    },
+    "availability": "in-stock",
+    "demoOffer": true
   },
   {
     "id": "demo-nintendo-switch-oled",
@@ -90,6 +92,9 @@ export const products = [
       "author": "Nintendo",
       "source": "https://www.nintendo.com/us/store/products/nintendo-switch-oled-model-white-set/",
       "notice": "Manufacturer product imagery; usage rights not verified."
-    }
+    },
+    "availability": "in-stock",
+    "demoOffer": true,
+    "originalPriceSen": 119900
   }
 ];

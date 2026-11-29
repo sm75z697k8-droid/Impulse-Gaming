@@ -1,4 +1,4 @@
-import { products } from './catalogue.js?v=3.2.4';
+import { products } from './catalogue.js?v=3.2.5';
 
 (() => {
   const grid = document.querySelector('#product-preview-grid');
@@ -8,6 +8,24 @@ import { products } from './catalogue.js?v=3.2.4';
   const formatPrice = new Intl.NumberFormat('en-MY', { style: 'currency', currency: 'MYR', currencyDisplay: 'symbol' });
   const fragment = document.createDocumentFragment();
   const creditFragment = document.createDocumentFragment();
+  function renderOffer(card, product, formatPrice) {
+    const price = card.querySelector('.product-price');
+    const previous = card.querySelector('.product-original-price');
+    const status = card.querySelector('.product-availability');
+    const label = status.querySelector('.product-availability-label');
+    const validPrice = Number.isSafeInteger(product.priceSen) && product.priceSen >= 0;
+    const sale = validPrice && Number.isSafeInteger(product.originalPriceSen) &&
+      product.originalPriceSen > product.priceSen;
+    price.textContent = validPrice ? formatPrice.format(product.priceSen / 100) : 'Price unavailable';
+    price.classList.toggle('is-sale', sale);
+    previous.hidden = !sale;
+    if (sale) previous.querySelector('del').textContent = formatPrice.format(product.originalPriceSen / 100);
+    const labels = { 'in-stock': 'In stock', 'pre-order': 'Pre-order', 'out-of-stock': 'Out of stock' };
+    const state = Object.prototype.hasOwnProperty.call(labels, product.availability) ? product.availability : 'unknown';
+    status.dataset.state = state;
+    label.textContent = (product.demoOffer ? 'Demo · ' : '') + (labels[state] || 'Availability unverified');
+  }
+
   function renderVariants(card, product) {
     const group = card.querySelector('.product-variants');
     const variants = Array.isArray(product.variants) ? product.variants : [];
@@ -47,7 +65,7 @@ import { products } from './catalogue.js?v=3.2.4';
     image.src = product.image;
     card.querySelector('.product-brand').textContent = product.brand || product.category;
     card.querySelector('.product-name').textContent = product.name;
-    card.querySelector('.product-price').textContent = formatPrice.format(product.priceSen / 100);
+    renderOffer(card, product, formatPrice);
     renderVariants(card, product);
     fragment.append(card);
 
