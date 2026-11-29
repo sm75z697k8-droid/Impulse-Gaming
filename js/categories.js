@@ -18,7 +18,7 @@ trigger.addEventListener('click', () => {
   panel.classList.remove('is-folded');
   trigger.setAttribute('aria-expanded', 'true');
   document.documentElement.classList.add('categories-open');
-  closeButton.focus();
+  panel.querySelector('#category-title').focus({ preventScroll: true });
 });
 
 window.addEventListener('resize', () => {
