@@ -154,3 +154,25 @@ header[aria-label="Store header"].is-scrolled {
 
 /* Imported Tabler icons for header buttons; keep their touch targets unchanged. */
 .bar > button .header-button-icon { display: block; width: 24px; height: 24px; flex: 0 0 24px; object-fit: contain; pointer-events: none }
+
+/* Header 1.10.2 — account control, without crowding the shopping bar. */
+.bar > .account { display: none; grid-area: account; justify-self: end; width: 46px; padding: 0 }
+@media (min-width: 390px) and (max-width: 739.98px) and (orientation: portrait) {
+  header[aria-label="Store header"] {
+    --mobile-logo-width: min(clamp(156px,43vw,184px), calc(100vw - 248px));
+  }
+  header:not(.is-compact) .bar {
+    grid-template-areas: "menu . logo account cart" "search search search search search";
+    grid-template-columns: 46px 46px minmax(0,1fr) 46px 46px;
+    column-gap: 8px;
+  }
+  header:not(.is-compact) .bar > .account { display: inline-flex }
+  header:not(.is-compact) .logo { width: var(--mobile-logo-width); justify-self: center }
+}
+@media (min-width: 740px) {
+  .bar { grid-template-areas: "menu logo search account cart"; grid-template-columns: auto auto minmax(0,1fr) 46px auto }
+  .bar > .account { display: inline-flex }
+}
+@media (min-width: 740px) and (max-width: 959.98px) {
+  .bar { grid-template-columns: 46px auto minmax(0,1fr) 46px 46px }
+}

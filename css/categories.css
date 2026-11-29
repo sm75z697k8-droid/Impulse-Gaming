@@ -88,3 +88,17 @@
   .category-groups { column-gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 
+
+/* Account placeholder is available here when it cannot fit in the header. */
+#category-panel .drawer-account {
+  display: flex; width: 100%; justify-content: flex-start; padding: 0 12px;
+  margin: 0 0 16px; background: #202023; border-color: #353539; color: #fafafa;
+}
+.drawer-account .header-button-icon { display: block; flex: 0 0 24px }
+.drawer-account small { margin-left: auto; color: #bdbdc5; font-size: 12px }
+@media (min-width: 740px) {
+  #category-panel .drawer-account { display: none }
+}
+@media (min-width: 390px) and (max-width: 739.98px) and (orientation: portrait) {
+  header:not(.is-compact) ~ #category-panel .drawer-account { display: none }
+}
